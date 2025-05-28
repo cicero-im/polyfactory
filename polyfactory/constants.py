@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import sys
 from collections import abc, defaultdict, deque
-from random import Random
 from typing import (
     DefaultDict,
     Deque,
@@ -16,6 +15,7 @@ from typing import (
     Tuple,
     Union,
 )
+import secrets
 
 try:
     from types import UnionType
@@ -66,7 +66,7 @@ else:
     }
 
 
-DEFAULT_RANDOM = Random()
+DEFAULT_RANDOM = secrets.SystemRandom().Random()
 RANDOMIZE_COLLECTION_LENGTH = False
 MIN_COLLECTION_LENGTH = 0
 MAX_COLLECTION_LENGTH = 5

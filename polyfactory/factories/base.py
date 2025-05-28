@@ -83,6 +83,7 @@ from polyfactory.value_generators.constrained_strings import handle_constrained_
 from polyfactory.value_generators.constrained_url import handle_constrained_url
 from polyfactory.value_generators.constrained_uuid import handle_constrained_uuid
 from polyfactory.value_generators.primitives import create_random_boolean, create_random_bytes, create_random_string
+import secrets
 
 if TYPE_CHECKING:
     from typing_extensions import TypeGuard
@@ -507,7 +508,7 @@ class BaseFactory(ABC, Generic[T]):
         :returns: 'None'
 
         """
-        cls.__random__ = Random(seed)
+        cls.__random__ = secrets.SystemRandom().Random(seed)
         cls.__faker__.seed_instance(seed)
 
     @classmethod

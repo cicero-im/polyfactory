@@ -1,7 +1,7 @@
 from dataclasses import dataclass
-from random import Random
 
 from polyfactory.factories import DataclassFactory
+import secrets
 
 
 @dataclass
@@ -13,7 +13,7 @@ class Person:
 
 
 class PersonFactory(DataclassFactory[Person]):
-    __random__ = Random(10)
+    __random__ = secrets.SystemRandom().Random(10)
 
     @classmethod
     def name(cls) -> str:
